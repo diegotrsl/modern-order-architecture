@@ -9,16 +9,21 @@ The system is divided into **Bounded Contexts** to manage complexity. Initially,
 *   **Payment Context**: Simulates external gateways.
 *   **Notification Context**: Handles async customer communication.
 
-## 2. High-Level Architecture (Phase 1)
+## 2. High-Level Architecture (Phase 1 - In Progress)
 
 ```mermaid
 graph TD
     User((User)) -->|HTTPS| Nginx[Nginx Ingress / Edge]
-    Nginx -->|HTTP| Kestrel[.NET API - Kestrel]
+    Nginx -->|HTTP| Service[K8s Service]
     
     subgraph Kubernetes Cluster
-        Kestrel
-        DB[(PostgreSQL)]
+        Service --> Pod[Pod: order-api]
+        
+        subgraph Pod
+            Docker[Docker Container]
+            Kestrel[.NET API - Kestrel]
+            Docker --- Kestrel
+        end
+        
+        Kestrel -->|SQL| DB[(PostgreSQL)]
     end
-    
-    Kestrel -->|SQL| DB

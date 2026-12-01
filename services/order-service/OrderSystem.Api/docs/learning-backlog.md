@@ -8,11 +8,11 @@ This document tracks concepts, patterns, and technologies explored during this p
 
 - [x] Docker Desktop & WSL 2 Integration
 - [x] Image vs. Container (Core Concepts)
-- [ ] Writing a `Dockerfile` (Multi-stage builds, optimizing image size)
+- [x] Writing a `Dockerfile` (Multi-stage builds, optimizing image size)
 - [ ] `.dockerignore` (Best practices)
 - [ ] Docker Compose (For local multi-container testing)
 - [ ] Container Registries (Docker Hub, Azure Container Registry)
-- [ ] Image Tagging Strategies (Semantic Versioning, `latest` tag risks)
+- [x] Image Tagging Strategies (Semantic Versioning, `latest` tag risks)
 </details>
 
 <details>
@@ -67,7 +67,7 @@ This document tracks concepts, patterns, and technologies explored during this p
   <summary><b>Deployment Strategies</b></summary>
 
   - [x] Rolling Updates & Rollbacks
-  - [x] Liveness & Readiness Probes (SRE concepts - *Concept*)
+  - [ ] Liveness & Readiness Probes (SRE concepts - *Discussed, not implemented yet*)
   - [ ] **Zero Downtime Deployments with Stateful Components** (DB migrations, backward compatibility)
   </details>
 - <details>
