@@ -1,0 +1,8 @@
+# Default behavior for all files
+* text=auto
+
+# Force LF for specific files to ensure Linux compatibility
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
