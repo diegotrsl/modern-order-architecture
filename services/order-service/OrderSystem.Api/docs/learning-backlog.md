@@ -12,6 +12,7 @@ This document tracks concepts, patterns, and technologies explored during this p
 - [ ] `.dockerignore` (Best practices)
 - [ ] Docker Compose (For local multi-container testing)
 - [ ] Container Registries (Docker Hub, Azure Container Registry)
+- [ ] Image Tagging Strategies (Semantic Versioning, `latest` tag risks)
 </details>
 
 <details>
@@ -34,6 +35,13 @@ This document tracks concepts, patterns, and technologies explored during this p
   - [ ] Outbox Pattern (Reliable event publishing)
   - [ ] Idempotency (Preventing duplicate operations)
   - [ ] Optimistic vs. Pessimistic Concurrency Control
+  </details>
+- <details>
+  <summary><b>API Design & Versioning</b></summary>
+
+  - [ ] API Versioning Strategies (URI Path, Query Params, Headers)
+  - [ ] Backward Compatibility (Non-breaking vs Breaking changes)
+  - [ ] API Deprecation Policies
   </details>
 - [x] Database per Service Pattern (Concept)
 </details>
