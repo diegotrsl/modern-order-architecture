@@ -22,7 +22,11 @@ This document tracks concepts, patterns, and technologies explored during this p
   <summary><b>Domain-Driven Design (DDD)</b></summary>
 
   - [x] Bounded Contexts (Strategic Design)
-  - [ ] Ubiquitous Language (Applying it in code)
+  - [x] Value Objects (Immutability, business rules in constructors) - *Implemented: `Money`, `Price`*
+  - [x] Primitive Obsession (Replacing `decimal` with domain types)
+  - [ ] Entities & Aggregates (Root entities, invariants)
+  - [x] Ubiquitous Language (Applying it in code - e.g., `Price` vs. generic `Money`)
+  - [ ] Shared Kernel (Sharing types like `Money` across contexts and its coupling trade-offs)
   - [ ] Event Storming & Domain Storytelling (Discovery techniques)
   </details>
 - [ ] Monolith vs. Microservices (Trade-offs analysis)
@@ -35,6 +39,7 @@ This document tracks concepts, patterns, and technologies explored during this p
   - [ ] Outbox Pattern (Reliable event publishing)
   - [ ] Idempotency (Preventing duplicate operations)
   - [ ] Optimistic vs. Pessimistic Concurrency Control
+  - [ ] Event Sourcing (Storing state as a sequence of immutable events)
   </details>
 - <details>
   <summary><b>API Design & Versioning</b></summary>
@@ -44,6 +49,17 @@ This document tracks concepts, patterns, and technologies explored during this p
   - [ ] API Deprecation Policies
   </details>
 - [x] Database per Service Pattern (Concept)
+- [ ] Dependency Injection (ASP.NET Core container, service lifetimes: Transient/Scoped/Singleton)
+</details>
+
+<details>
+<summary><b>🧪 Testing</b></summary>
+
+- [x] Unit Testing the Domain (xUnit, `[Fact]` vs. `[Theory]`, Arrange-Act-Assert)
+- [ ] Test Pyramid (Unit vs. Integration vs. End-to-End)
+- [ ] Integration Tests for APIs (`WebApplicationFactory`)
+- [ ] Testcontainers (Real PostgreSQL in tests)
+- [ ] Test Doubles (Mocks, Stubs, Fakes - and when *not* to use them)
 </details>
 
 <details>

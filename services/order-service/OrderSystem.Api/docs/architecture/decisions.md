@@ -19,3 +19,19 @@
 ## 5. Developer Experience (DX) Tooling
 *   **Decision:** Adopt `k9s` for cluster visualization and `kubectx`/`kubens` for context switching.
 *   **Rationale:** Managing Kubernetes with vanilla `kubectl` commands can be slow and error-prone. `k9s` provides real-time observability of Pods and logs, significantly reducing troubleshooting time. `kubectx` and `kubens` reduce the cognitive load when switching between multiple clusters and namespaces, preventing dangerous misconfigurations (e.g., deploying to the wrong environment).
+
+## 6. Language Standard for Code
+*   **Decision:** All code artifacts (identifiers, comments, commit messages, logs, error messages, and technical documentation) are written in English.
+*   **Rationale:** English is the global standard in software engineering. It keeps the codebase consistent, accessible to any contributor, aligned with framework/library naming, and makes the Ubiquitous Language explicit in a single language instead of mixing translations.
+
+## 7. Money and Price Value Objects
+*   **Decision:** `Money` (amount + ISO 4217 currency) is a context-agnostic value object that allows negative amounts and forbids mixing currencies. `Price` wraps `Money` and adds the Ordering rule "a price is never negative".
+*   **Rationale:** Negativity is a business rule of the context, not of money itself (an account balance can be negative; a product price cannot). Keeping `Money` generic avoids leaking Ordering rules into a reusable concept, while `Price` expresses the Ubiquitous Language and removes duplicated validations from entities. Both are implemented as `sealed record` types with get-only properties to get value equality while preventing `with` expressions from bypassing validation.
+
+## 8. Unit Testing Strategy
+*   **Decision:** Domain logic is covered by an xUnit project (`OrderSystem.Api.UnitTests`) placed as a sibling of the API project, mirroring its folder structure.
+*   **Rationale:** The domain model is pure C# with no infrastructure dependencies, so it can be tested quickly without mocks. Keeping the tests outside the API folder prevents the API project (and the Docker build context) from compiling test code.
+
+## 9. Immutability Rules: `init` vs. Constructor
+*   **Decision:** `init` accessors (optionally combined with `required`) are allowed only in data carriers without business invariants: API request/response DTOs, `Options` classes, and messages/events. Domain types never use `init`: Value Objects use a validating constructor (or factory) with get-only properties, and Entities use `private set` changed only through domain methods.
+*   **Rationale:** Object initializers and `with` expressions assign `init` properties *after* the constructor runs, so constructor validation never sees those values. Restricting `init` to types that have no invariants keeps the readability benefit of `new X { A = 1 }` where it is safe, while guaranteeing that domain objects are always valid once created.

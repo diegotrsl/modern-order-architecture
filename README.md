@@ -13,7 +13,7 @@ This system is built iteratively to demonstrate architectural maturity. Instead 
 
 ## 🧠 Key Concepts Demonstrated
 
-*   **Domain-Driven Design (DDD)**: Bounded Contexts, Ubiquitous Language.
+*   **Domain-Driven Design (DDD)**: Bounded Contexts, Value Objects, Ubiquitous Language.
 *   **Cloud-Native**: Kubernetes (Deployments, Services, Ingress).
 *   **Event-Driven Architecture**: Asynchronous messaging and eventual consistency.
 *   **Reliability Engineering (SRE)**: Liveness/Readiness Probes, Rolling Updates.
@@ -27,6 +27,11 @@ The `OrderSystem.Api` is implemented, containerized, and currently running in a 
 *   [.NET 10 SDK](https://dotnet.microsoft.com/download)
 *   [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with Kubernetes enabled)
 *   [kubectl](https://kubernetes.io/docs/tasks/tools/)
+
+### Running the Tests
+```bash
+dotnet test ModernOrderArchitecture.slnx
+```
 
 ### Running Locally (Kubernetes)
 To build the Docker image and deploy it to the local Kubernetes cluster:

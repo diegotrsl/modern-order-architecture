@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/services/" />
   <Folder Name="/services/order-service/">
+    <Project Path="services/order-service/OrderSystem.Api.UnitTests/OrderSystem.Api.UnitTests.csproj" />
     <Project Path="services/order-service/OrderSystem.Api/OrderSystem.Api.csproj" />
   </Folder>
 </Solution>
