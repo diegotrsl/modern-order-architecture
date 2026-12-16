@@ -32,6 +32,7 @@ This document tracks concepts, patterns, and technologies explored during this p
 - [ ] Monolith vs. Microservices (Trade-offs analysis)
 - [ ] Clean Architecture (Domain/Application/Infrastructure projects, the Dependency Rule)
 - [x] Folder Organization by Aggregate vs. by Technical Type (Screaming Architecture)
+- [ ] Architecture Documentation (C4 Model, arc42, current vs. target diagrams)
 - <details>
   <summary><b>Distributed Systems & Consistency</b></summary>
 
