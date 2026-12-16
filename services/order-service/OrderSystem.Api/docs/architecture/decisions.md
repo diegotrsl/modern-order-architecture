@@ -29,8 +29,8 @@
 *   **Rationale:** Negativity is a business rule of the context, not of money itself (an account balance can be negative; a product price cannot). Keeping `Money` generic avoids leaking Ordering rules into a reusable concept, while `Price` expresses the Ubiquitous Language and removes duplicated validations from entities. Both are implemented as `sealed record` types with get-only properties to get value equality while preventing `with` expressions from bypassing validation.
 
 ## 8. Unit Testing Strategy
-*   **Decision:** Domain logic is covered by an xUnit project (`OrderSystem.Api.UnitTests`) placed as a sibling of the API project, mirroring its folder structure.
-*   **Rationale:** The domain model is pure C# with no infrastructure dependencies, so it can be tested quickly without mocks. Keeping the tests outside the API folder prevents the API project (and the Docker build context) from compiling test code.
+*   **Decision:** Domain logic is covered by an xUnit project (`OrderSystem.Api.UnitTests`) placed as a sibling of the API project, mirroring its folder structure. Tests exercise behavior only through the public API of each aggregate (e.g., `OrderItem` rules are tested via `Order.AddItem`); `InternalsVisibleTo` is not used.
+*   **Rationale:** The domain model is pure C# with no infrastructure dependencies, so it can be tested quickly without mocks. Keeping the tests outside the API folder prevents the API project (and the Docker build context) from compiling test code. Testing through the public API verifies only scenarios that can actually happen in production and keeps tests resilient to internal refactorings; needing to test an internal member directly is treated as a design smell.
 
 ## 9. Immutability Rules: `init` vs. Constructor
 *   **Decision:** `init` accessors (optionally combined with `required`) are allowed only in data carriers without business invariants: API request/response DTOs, `Options` classes, and messages/events. Domain types never use `init`: Value Objects use a validating constructor (or factory) with get-only properties, and Entities use `private set` changed only through domain methods.
