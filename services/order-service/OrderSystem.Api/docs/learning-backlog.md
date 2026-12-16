@@ -36,6 +36,7 @@ This document tracks concepts, patterns, and technologies explored during this p
   <summary><b>Distributed Systems & Consistency</b></summary>
 
   - [ ] CAP Theorem (Consistency, Availability, Partition Tolerance)
+  - [ ] Eventual Consistency (Consistency across aggregates/services over time)
   - [ ] Event-Driven Architecture (EDA)
   - [ ] Saga Pattern (Distributed transactions, compensating transactions, e.g., partial cancellation + refund)
   - [ ] Outbox Pattern (Reliable event publishing)
