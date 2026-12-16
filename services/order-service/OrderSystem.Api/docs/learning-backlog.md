@@ -30,12 +30,13 @@ This document tracks concepts, patterns, and technologies explored during this p
   - [ ] Event Storming & Domain Storytelling (Discovery techniques)
   </details>
 - [ ] Monolith vs. Microservices (Trade-offs analysis)
+- [ ] Clean Architecture (Domain/Application/Infrastructure projects, the Dependency Rule)
 - <details>
   <summary><b>Distributed Systems & Consistency</b></summary>
 
   - [ ] CAP Theorem (Consistency, Availability, Partition Tolerance)
   - [ ] Event-Driven Architecture (EDA)
-  - [ ] Saga Pattern (Distributed transactions)
+  - [ ] Saga Pattern (Distributed transactions, compensating transactions, e.g., partial cancellation + refund)
   - [ ] Outbox Pattern (Reliable event publishing)
   - [ ] Idempotency (Preventing duplicate operations)
   - [ ] Optimistic vs. Pessimistic Concurrency Control
