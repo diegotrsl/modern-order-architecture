@@ -63,6 +63,7 @@ This document tracks concepts, patterns, and technologies explored during this p
 - [ ] Integration Tests for APIs (`WebApplicationFactory`)
 - [ ] Testcontainers (Real PostgreSQL in tests)
 - [ ] Test Doubles (Mocks, Stubs, Fakes - and when *not* to use them)
+- [x] Classical (Detroit) vs. London (Mockist) School of Unit Testing
 </details>
 
 <details>
