@@ -15,3 +15,7 @@
 ## 4. Health Checks & Probes (Planned for K8s Deployment)
 *   **Decision:** The API exposes a `/health` endpoint. We will configure `livenessProbe` and `readinessProbe` in the upcoming Kubernetes Deployment YAML.
 *   **Rationale:** This is essential for Zero Downtime rolling updates. Kubernetes will only route traffic to a new Pod once the Readiness Probe reports success, ensuring a seamless transition for users.
+
+## 5. Developer Experience (DX) Tooling
+*   **Decision:** Adopt `k9s` for cluster visualization and `kubectx`/`kubens` for context switching.
+*   **Rationale:** Managing Kubernetes with vanilla `kubectl` commands can be slow and error-prone. `k9s` provides real-time observability of Pods and logs, significantly reducing troubleshooting time. `kubectx` and `kubens` reduce the cognitive load when switching between multiple clusters and namespaces, preventing dangerous misconfigurations (e.g., deploying to the wrong environment).

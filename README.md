@@ -21,22 +21,25 @@ This system is built iteratively to demonstrate architectural maturity. Instead 
 
 ## 🚀 Current Status & How to Run
 
-Currently, the `OrderSystem.Api` is implemented and containerized. 
+The `OrderSystem.Api` is implemented, containerized, and currently running in a local Kubernetes cluster.
 
 ### Prerequisites
 *   [.NET 10 SDK](https://dotnet.microsoft.com/download)
 *   [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with Kubernetes enabled)
 *   [kubectl](https://kubernetes.io/docs/tasks/tools/)
 
-### Running Locally (Docker)
-To build the Docker image and run the API locally:
+### Running Locally (Kubernetes)
+To build the Docker image and deploy it to the local Kubernetes cluster:
 
 ```bash
-# 1. Build the image
+# 1. Build the image locally
 docker build -t order-system-api:v1 -f services/order-service/OrderSystem.Api/Dockerfile services/order-service/OrderSystem.Api
 
-# 2. Run the container
-docker run -d --name order-api-test -p 8080:8080 order-system-api:v1
+# 2. Apply the Kubernetes manifests
+kubectl apply -f k8s/api-deployment.yaml
+kubectl apply -f k8s/api-service.yaml
 
-# 3. Test the health check endpoint
-# Open your browser at http://localhost:8080/health
+# 3. Test the API using port-forwarding
+kubectl port-forward service/order-api-service 8080:80
+
+# 4. Open your browser at http://localhost:8080/health

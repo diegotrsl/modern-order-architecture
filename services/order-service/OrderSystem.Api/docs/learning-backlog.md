@@ -67,7 +67,7 @@ This document tracks concepts, patterns, and technologies explored during this p
   <summary><b>Deployment Strategies</b></summary>
 
   - [x] Rolling Updates & Rollbacks
-  - [ ] Liveness & Readiness Probes (SRE concepts - *Discussed, not implemented yet*)
+  - [x] Liveness & Readiness Probes (SRE concepts - *Implemented*)
   - [ ] **Zero Downtime Deployments with Stateful Components** (DB migrations, backward compatibility)
   </details>
 - <details>
@@ -109,6 +109,12 @@ This document tracks concepts, patterns, and technologies explored during this p
   <summary><b>Commit Standards</b></summary>
 
   - [x] Conventional Commits (feat, fix, chore, docs)
+  </details>
+- <details>
+  <summary><b>Developer Tooling (DX)</b></summary>
+
+  - [x] `k9s` (Terminal UI for K8s management)
+  - [x] `kubectx` / `kubens` (Fast context and namespace switching)
   </details>
 - <details>
   <summary><b>Pipelines & Automation</b></summary>
