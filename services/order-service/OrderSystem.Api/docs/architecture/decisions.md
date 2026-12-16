@@ -12,8 +12,8 @@
 *   **Decision:** We use a multi-stage Dockerfile (build stage with .NET SDK, runtime stage with ASP.NET Runtime) for the Order API.
 *   **Rationale:** This drastically reduces the final image size by excluding the SDK and compilation tools. It also improves security by minimizing the attack surface (no compilers in production) and speeds up Kubernetes deployments due to smaller image pulls.
 
-## 4. Health Checks & Probes (Planned for K8s Deployment)
-*   **Decision:** The API exposes a `/health` endpoint. We will configure `livenessProbe` and `readinessProbe` in the upcoming Kubernetes Deployment YAML.
+## 4. Health Checks & Probes (Implemented)
+*   **Decision:** The API exposes a `/health` endpoint, used by both the `livenessProbe` and the `readinessProbe` in `k8s/api-deployment.yaml` (2 replicas).
 *   **Rationale:** This is essential for Zero Downtime rolling updates. Kubernetes will only route traffic to a new Pod once the Readiness Probe reports success, ensuring a seamless transition for users.
 
 ## 5. Developer Experience (DX) Tooling
