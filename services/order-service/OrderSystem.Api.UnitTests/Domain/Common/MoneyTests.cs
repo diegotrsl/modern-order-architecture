@@ -1,6 +1,6 @@
-using OrderSystem.Api.Domain.ValueObjects;
+using OrderSystem.Api.Domain.Common;
 
-namespace OrderSystem.Api.UnitTests.Domain.ValueObjects;
+namespace OrderSystem.Api.UnitTests.Domain.Common;
 
 public class MoneyTests
 {

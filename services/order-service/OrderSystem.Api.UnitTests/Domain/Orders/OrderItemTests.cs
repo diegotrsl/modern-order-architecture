@@ -1,7 +1,7 @@
-using OrderSystem.Api.Domain.Entities;
-using OrderSystem.Api.Domain.ValueObjects;
+using OrderSystem.Api.Domain.Orders;
+using OrderSystem.Api.Domain.Common;
 
-namespace OrderSystem.Api.UnitTests.Domain.Entities;
+namespace OrderSystem.Api.UnitTests.Domain.Orders;
 
 public class OrderItemTests
 {

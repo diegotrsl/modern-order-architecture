@@ -1,4 +1,4 @@
-namespace OrderSystem.Api.Domain.ValueObjects;
+namespace OrderSystem.Api.Domain.Common;
 
 /// <summary>
 /// The price of a product in the Ordering context. Wraps <see cref="Money"/> and adds the rule

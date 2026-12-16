@@ -1,6 +1,6 @@
-using OrderSystem.Api.Domain.ValueObjects;
+using OrderSystem.Api.Domain.Common;
 
-namespace OrderSystem.Api.Domain.Entities;
+namespace OrderSystem.Api.Domain.Orders;
 
 public class OrderItem
 {

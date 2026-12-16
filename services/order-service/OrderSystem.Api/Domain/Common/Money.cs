@@ -1,4 +1,4 @@
-namespace OrderSystem.Api.Domain.ValueObjects;
+namespace OrderSystem.Api.Domain.Common;
 
 /// <summary>
 /// A monetary amount in a specific currency. Context-agnostic: it may be negative
